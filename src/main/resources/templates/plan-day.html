@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Plan Your Day</title>
+</head>
+<body>
+<div class="container mt-4">
+    <h2>Plan Your Daily Chain</h2>
+    <p>List your tasks in the order you must complete them. The first task will be unlocked.</p>
+
+    <form th:action="@{/tasks/chain}" method="post">
+        <div id="task-inputs">
+            <div class="input-group mb-2">
+                <span class="input-group-text">1.</span>
+                <input type="text" name="taskTitles" class="form-control" placeholder="First task..." required>
+            </div>
+            <div class="input-group mb-2">
+                <span class="input-group-text">2.</span>
+                <input type="text" name="taskTitles" class="form-control" placeholder="Second task..." required>
+            </div>
+            <div class="input-group mb-2">
+                <span class="input-group-text">3.</span>
+                <input type="text" name="taskTitles" class="form-control" placeholder="Third task...">
+            </div>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="addTaskInput()">+ Add Task</button>
+        <hr>
+        <button type="submit" class="btn btn-primary">Create Chain</button>
+    </form>
+</div>
+
+<script>
+    let taskCount = 3;
+    function addTaskInput() {
+        taskCount++;
+        const div = document.createElement('div');
+        div.className = 'input-group mb-2';
+        div.innerHTML = `
+            <span class="input-group-text">${taskCount}.</span>
+            <input type="text" name="taskTitles" class="form-control" placeholder="Another task...">
+        `;
+        document.getElementById('task-inputs').appendChild(div);
+    }
+</script>
+</body>
+</html>
